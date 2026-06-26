@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: WoAgent-core-test
+  datasource:
+    url: "jdbc:sqlite::memory:"
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  main:
+    allow-bean-definition-overriding: true
+    web-application-type: none
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=600s
+
+jwt:
+  secret: "test-secret-key-for-woagent-jwt-token-provider-only-test-purpose-12345"
+  expiration: 86400000
+
+woagent:
+  security:
+    encryption-key: "test-encryption-key-for-woagent-security-only-test-purpose-123"
+
+logging:
+  level:
+    com.weiransoft.woagent.core.cache: debug

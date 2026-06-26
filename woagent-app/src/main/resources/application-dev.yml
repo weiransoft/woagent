@@ -1,0 +1,6 @@
+# 开发环境配置
+# 所有配置已合并到 application.yml，此文件仅用于特定开发环境覆盖
+logging:
+  level:
+    root: INFO
+    com.weiransoft.woagent: INFO

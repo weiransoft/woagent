@@ -1,0 +1,235 @@
+spring:
+  application:
+    name: WoAgent
+  profiles:
+    active: dev
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfiguration
+  webflux:
+    base-path: /
+  ai:
+    openai:
+      api-key: ${LLM_API_KEY:}
+      base-url: ${LLM_BASE_URL:https://api.deepseek.com}
+      chat:
+        options:
+          model: ${LLM_MODEL:deepseek-v4-flash}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    database-platform: org.hibernate.dialect.MySQLDialect
+    properties:
+      hibernate:
+        temp:
+          use_jdbc_metadata_defaults: false
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        hbm2ddl:
+          auto: validate
+        show_sql: false
+        format_sql: false
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+        jdbc.fetch_size: 100
+        hql:
+          import_files: []
+        generate_statistics: false
+    repositories:
+      enabled: true
+  datasource:
+    url: jdbc:mysql://192.168.31.209:3306/wogent?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME:user}
+    password: ${DATABASE_PASSWORD:user12345}
+    initialization-mode: never
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  cache:
+    type: none
+  sql:
+    init:
+      mode: never
+  # Flyway 数据库迁移配置
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 1
+    validate-on-migrate: true
+    clean-disabled: true
+
+woagent:
+  llm:
+    default-provider: deepseek
+    default-model: deepseek-v4-flash
+    deepseek:
+      enabled: ${DEEPSEEK_ENABLED:true}
+      apiKey: ${DEEPSEEK_API_KEY:}
+      baseUrl: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      defaultModel: ${DEEPSEEK_MODEL:deepseek-v4-flash}
+    openai:
+      enabled: false
+      apiKey: ${LLM_API_KEY:}
+      baseUrl: ${LLM_BASE_URL:https://api.deepseek.com}
+      defaultModel: ${LLM_MODEL:deepseek-v4-flash}
+
+  # 多租户配置
+  tenant:
+    # 是否启用多租户功能，默认关闭
+    enabled: false
+    # 租户ID的HTTP请求头名称
+    header-name: X-Tenant-Id
+    # 默认租户ID，当请求未携带租户信息时使用
+    default-tenant: default
+
+  # OpenTelemetry 可观测性配置 (2026-06-10 启用)
+  observability:
+    otel:
+      # 是否启用 OpenTelemetry, 关闭时使用 NoOp, 不影响应用启动
+      enabled: ${OTEL_ENABLED:true}
+      # OTLP gRPC endpoint, OpenTelemetry Collector 默认端口 4317
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4317}
+      # 服务版本
+      service-version: ${OTEL_SERVICE_VERSION:1.0.0}
+
+# Spring Boot Actuator + Micrometer Tracing 桥接配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  tracing:
+    sampling:
+      probability: ${OTEL_TRACES_SAMPLER_ARG:1.0}
+  observations:
+    annotations:
+      enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# Jasypt 加密配置
+# 加密主密码通过环境变量 JASYPT_ENCRYPTOR_PASSWORD 或 JVM 参数 -Djasypt.encryptor.password 传递
+# 加密后的值使用 ENC(密文) 格式
+jasypt:
+  encryptor:
+    password: ${JASYPT_ENCRYPTOR_PASSWORD:}
+    algorithm: PBEWithHMACSHA512AndAES_256
+    key-obtention-iterations: 1000
+    pool-size: 4
+    salt-generator-classname: org.jasypt.salt.RandomSaltGenerator
+    string-output-type: base64
+
+# 安全限流配置
+security:
+  rate-limit:
+    requests-per-second: ${RATE_LIMIT_RPS:100}
+    burst-capacity: ${RATE_LIMIT_BURST:200}
+  csrf:
+    enabled: ${CSRF_ENABLED:#{null}}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: cli
+  main:
+    web-application-type: none
+    banner-mode: off
+    log-startup-info: false
+    lazy-initialization: true
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.ManagementWebSecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.web.SpringDataWebAutoConfiguration
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+      - org.springframework.boot.autoconfigure.websocket.servlet.WebSocketServletAutoConfiguration
+      - org.springframework.boot.autoconfigure.web.socket.WebSocketMessagingAutoConfiguration
+      - org.springframework.boot.autoconfigure.jms.JmsAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+      - org.springframework.boot.autoconfigure.hateoas.HypermediaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.rest.RepositoryRestMvcAutoConfiguration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    defer-datasource-initialization: false
+    database-platform: com.weiransoft.woagent.core.config.CustomSQLiteDialect
+    properties:
+      hibernate:
+        format_sql: false
+        use_sql_comments: false
+        generate_statistics: false
+        hbm2ddl:
+          auto: update
+        jdbc:
+          batch_size: 0
+        order_inserts: false
+        order_updates: false
+        use_new_id_generator_mappings: true
+    open-in-view: false
+  datasource:
+    url: jdbc:sqlite:./data/WoAgent.db
+    driver-class-name: org.sqlite.JDBC
+  data:
+    jpa:
+      repositories:
+        enabled: false
+  sql:
+    init:
+      mode: never
+  logging:
+    level:
+      root: WARN
+      com.weiransoft.woagent: WARN
+      org.springframework: WARN
+      org.hibernate: WARN
+    config: classpath:logback-cli.xml
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    com.weiransoft.woagent: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+
+logging:
+  level:
+    com.weiransoft.woagent: INFO
+    org.springframework: WARN
+    org.hibernate: WARN

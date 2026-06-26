@@ -1,0 +1,43 @@
+{
+  "name": "web-search",
+  "description": "执行 Web 搜索，使用 agent-browser 访问搜索引擎并获取搜索结果",
+  "version": "1.0.0",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "搜索查询词"
+      },
+      "engine": {
+        "type": "string",
+        "description": "搜索引擎：bing, google, baidu",
+        "default": "bing"
+      },
+      "num_results": {
+        "type": "integer",
+        "description": "返回结果数量",
+        "default": 10
+      }
+    },
+    "required": ["query"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "results": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {"type": "string"},
+            "url": {"type": "string"},
+            "snippet": {"type": "string"}
+          }
+        }
+      },
+      "total": {"type": "integer"},
+      "query": {"type": "string"}
+    }
+  }
+}

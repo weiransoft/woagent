@@ -1,0 +1,30 @@
+# WoAgent CLI 模式专用配置
+# 在 CLI 模式下，禁用 Web 服务器和不需要的自动配置
+
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+  autoconfigure:
+    exclude:
+      # 排除 Web 服务器自动配置
+      - org.springframework.boot.autoconfigure.web.servlet.ServletWebServerFactoryAutoConfiguration
+      - org.springframework.boot.autoconfigure.web.reactive.ReactiveWebServerFactoryAutoConfiguration
+      # 排除 Redis 健康检查（CLI 模式不需要）
+      - org.springframework.boot.actuate.autoconfigure.health.HealthEndpointAutoConfiguration
+
+# 日志配置
+logging:
+  level:
+    root: WARN
+    com.weiransoft.woagent: INFO
+    com.weiransoft.woagent.cli: INFO
+  pattern:
+    console: "%d{HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# R2DBC 配置（CLI 模式下使用内存数据库）
+woagent:
+  database:
+    url: jdbc:h2:mem:woagent-cli;DB_CLOSE_DELAY=-1
+  r2dbc:
+    enabled: false

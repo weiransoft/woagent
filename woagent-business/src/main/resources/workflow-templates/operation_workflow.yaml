@@ -1,0 +1,63 @@
+templateId: operation_workflow
+name: 运营工作流
+description: 多智能体协作运营流程，包括市场分析、内容创作、推广执行三个阶段
+nodes:
+  - nodeId: market_analysis
+    name: 市场分析
+    type: agent
+    config:
+      agentType: OPERATION
+      tools:
+        - web_search
+        - data_analysis
+  - nodeId: competitor_research
+    name: 竞品研究
+    type: agent
+    config:
+      agentType: OPERATION
+      tools:
+        - web_search
+        - report_generation
+  - nodeId: content_creation
+    name: 内容创作
+    type: agent
+    config:
+      agentType: CONTENT
+      tools:
+        - document_write
+        - copywriting
+  - nodeId: promotion_planning
+    name: 推广方案规划
+    type: agent
+    config:
+      agentType: STRATEGY
+      tools:
+        - planning
+        - report_generation
+  - nodeId: execution
+    name: 执行落地
+    type: agent
+    config:
+      agentType: EXECUTOR
+      tools:
+        - task_execution
+  - nodeId: review
+    name: 效果评估
+    type: agent
+    config:
+      agentType: REVIEWER
+      tools:
+        - data_analysis
+        - report_generation
+edges:
+  - from: market_analysis
+    to: competitor_research
+  - from: competitor_research
+    to: content_creation
+  - from: content_creation
+    to: promotion_planning
+  - from: promotion_planning
+    to: execution
+  - from: execution
+    to: review
+startNodeId: market_analysis

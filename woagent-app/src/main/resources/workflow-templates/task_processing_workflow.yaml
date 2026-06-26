@@ -1,0 +1,48 @@
+templateId: task_processing_workflow
+name: 任务处理工作流
+description: 处理任务的工作流模板
+startNodeId: start
+
+nodes:
+  start:
+    type: start
+    name: 开始节点
+    description: 工作流开始节点
+  validate:
+    type: validate
+    name: 验证任务
+    description: 验证任务的有效性
+    properties:
+      requiredFields: [title, description, assignee]
+  assign:
+    type: assign
+    name: 分配任务
+    description: 将任务分配给合适的人员
+  execute:
+    type: execute
+    name: 执行任务
+    description: 执行任务内容
+  review:
+    type: review
+    name: 审核任务
+    description: 审核任务执行结果
+  complete:
+    type: complete
+    name: 完成任务
+    description: 完成任务并标记为完成
+  error:
+    type: error
+    name: 错误处理
+    description: 处理任务执行过程中的错误
+
+edges:
+  start: validate
+  validate: assign
+  assign: execute
+  execute: review
+  review: complete
+  validate: error
+  assign: error
+  execute: error
+  review: error
+  error: complete

@@ -1,0 +1,19 @@
+# JPA 配置
+spring.jpa:
+  hibernate:
+    ddl-auto: update
+    show-sql: false
+    format-sql: false
+  properties:
+    hibernate.dialect: org.hibernate.dialect.SQLiteDialect
+    hibernate.jdbc.batch_size: 50
+    hibernate.jdbc.fetch_size: 100
+    hibernate.query.plan_cache_max_size: 2048
+    hibernate.query.plan_parameter_metadata_max_size: 128
+    hibernate.c3p0.min_size: 5
+    hibernate.c3p0.max_size: 20
+    hibernate.c3p0.timeout: 300
+    hibernate.c3p0.max_statements: 50
+    hibernate.c3p0.idle_test_period: 3000
+    hibernate.c3p0.acquire_increment: 1
+  open-in-view: false

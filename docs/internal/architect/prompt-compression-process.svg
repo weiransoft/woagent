@@ -1,0 +1,231 @@
+<svg width="1000" height="700" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="1000" height="700" fill="#fafafa" rx="10" ry="10"/>
+  
+  <!-- 标题 -->
+  <text x="500" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">
+    Prompt 动态压缩流程图
+  </text>
+  
+  <!-- 开始节点 -->
+  <g transform="translate(450, 60)">
+    <ellipse cx="60" cy="30" rx="60" ry="30" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>
+    <text x="60" y="35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+      开始
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="90" x2="510" y2="120" stroke="#666" stroke-width="2"/>
+  <polygon points="510,120 505,110 515,110" fill="#666"/>
+  
+  <!-- 输入用户请求 -->
+  <g transform="translate(400, 120)">
+    <rect width="220" height="70" rx="10" ry="10" fill="#e1f5ff" stroke="#01579b" stroke-width="2"/>
+    <text x="110" y="35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#01579b">
+      输入用户请求
+    </text>
+    <text x="110" y="55" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      自然语言文本输入
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="190" x2="510" y2="220" stroke="#666" stroke-width="2"/>
+  <polygon points="510,220 505,210 515,210" fill="#666"/>
+  
+  <!-- 任务类型分析 -->
+  <g transform="translate(360, 220)">
+    <rect width="300" height="90" rx="10" ry="10" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="150" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#e65100">
+      任务类型分析
+    </text>
+    <text x="150" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      快速查询 / 简单任务 / 复杂任务
+    </text>
+    <text x="150" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      编排任务 / 技术任务 / 创意任务
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="310" x2="510" y2="340" stroke="#666" stroke-width="2"/>
+  <polygon points="510,340 505,330 515,330" fill="#666"/>
+  
+  <!-- Token 预算分配 -->
+  <g transform="translate(360, 340)">
+    <rect width="300" height="90" rx="10" ry="10" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+    <text x="150" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#7b1fa2">
+      Token 预算分配
+    </text>
+    <text x="150" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      根据任务类型确定预算
+    </text>
+    <text x="150" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      系统提示词预算 / 对话历史预算
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="430" x2="510" y2="460" stroke="#666" stroke-width="2"/>
+  <polygon points="510,460 505,450 515,450" fill="#666"/>
+  
+  <!-- 压缩级别确定 -->
+  <g transform="translate(360, 460)">
+    <rect width="300" height="90" rx="10" ry="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="150" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">
+      压缩级别确定
+    </text>
+    <text x="150" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      最小 / 轻度 / 适度 / 激进
+    </text>
+    <text x="150" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      根据预算紧张程度动态调整
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="550" x2="510" y2="580" stroke="#666" stroke-width="2"/>
+  <polygon points="510,580 505,570 515,570" fill="#666"/>
+  
+  <!-- 文本压缩 -->
+  <g transform="translate(360, 580)">
+    <rect width="300" height="90" rx="10" ry="10" fill="#fce4ec" stroke="#c2185b" stroke-width="2"/>
+    <text x="150" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#c2185b">
+      文本压缩
+    </text>
+    <text x="150" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      移除冗余信息 / 提取关键内容
+    </text>
+    <text x="150" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      保留核心语义 / 控制 Token 数量
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="670" x2="510" y2="700" stroke="#666" stroke-width="2"/>
+  <polygon points="510,700 505,690 515,690" fill="#666"/>
+  
+  <!-- 缓存检查 -->
+  <g transform="translate(360, 700)">
+    <rect width="300" height="90" rx="10" ry="10" fill="#e0e0e0" stroke="#424242" stroke-width="2"/>
+    <text x="150" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#424242">
+      缓存检查
+    </text>
+    <text x="150" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      SHA256 键值匹配
+    </text>
+    <text x="150" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      缓存命中 → 直接返回 / 缓存未命中 → 继续
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="790" x2="510" y2="820" stroke="#666" stroke-width="2"/>
+  <polygon points="510,820 505,810 515,810" fill="#666"/>
+  
+  <!-- 构建完整 Prompt -->
+  <g transform="translate(360, 820)">
+    <rect width="300" height="90" rx="10" ry="10" fill="#c8e6c9" stroke="#388e3c" stroke-width="2"/>
+    <text x="150" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#388e3c">
+      构建完整 Prompt
+    </text>
+    <text x="150" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      组合系统提示词 / 优化后的用户消息
+    </text>
+    <text x="150" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      历史对话上下文
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="910" x2="510" y2="940" stroke="#666" stroke-width="2"/>
+  <polygon points="510,940 505,930 515,930" fill="#666"/>
+  
+  <!-- 发送到 LLM -->
+  <g transform="translate(400, 940)">
+    <rect width="220" height="70" rx="10" ry="10" fill="#bbdefb" stroke="#1565c0" stroke-width="2"/>
+    <text x="110" y="40" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1565c0">
+      发送到 LLM
+    </text>
+    <text x="110" y="60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      大模型生成响应
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <line x1="510" y1="1010" x2="510" y2="1040" stroke="#666" stroke-width="2"/>
+  <polygon points="510,1040 505,1030 515,1030" fill="#666"/>
+  
+  <!-- 结束节点 -->
+  <g transform="translate(450, 1040)">
+    <ellipse cx="60" cy="30" rx="60" ry="30" fill="#4caf50" stroke="#2e7d32" stroke-width="2"/>
+    <text x="60" y="35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+      结束
+    </text>
+  </g>
+  
+  <!-- 缓存未命中分支 -->
+  <line x1="660" y1="745" x2="820" y2="745" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+  <polygon points="820,745 810,740 810,750" fill="#666" stroke-dasharray="5,5"/>
+  <text x="740" y="735" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+    缓存未命中
+  </text>
+  
+  <!-- 缓存检查分支 -->
+  <line x1="820" y1="745" x2="820" y2="940" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+  <polygon points="820,940 815,930 825,930" fill="#666" stroke-dasharray="5,5"/>
+  
+  <!-- 缓存命中分支 -->
+  <line x1="360" y1="745" x2="200" y2="745" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+  <polygon points="200,745 210,740 210,750" fill="#666" stroke-dasharray="5,5"/>
+  <text x="280" y="735" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+    缓存命中
+  </text>
+  
+  <!-- 缓存命中直接返回 -->
+  <line x1="200" y1="745" x2="200" y2="940" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+  <polygon points="200,940 195,930 205,930" fill="#666" stroke-dasharray="5,5"/>
+  
+  <!-- 缓存命中返回 LLM -->
+  <line x1="200" y1="940" x2="360" y2="940" stroke="#666" stroke-width="2" stroke-dasharray="5,5"/>
+  <polygon points="360,940 350,935 350,945" fill="#666" stroke-dasharray="5,5"/>
+  
+  <!-- 压缩级别说明 -->
+  <g transform="translate(680, 200)">
+    <text x="0" y="0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" fill="#333">
+      压缩级别说明：
+    </text>
+    <text x="0" y="35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 最小压缩：保留尽可能多内容，仅截断
+    </text>
+    <text x="0" y="60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 轻度压缩：移除冗余信息和重复标点
+    </text>
+    <text x="0" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 适度压缩：提取关键信息，保留首尾
+    </text>
+    <text x="0" y="110" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 激进压缩：仅保留核心关键词
+    </text>
+  </g>
+  
+  <!-- 任务类型说明 -->
+  <g transform="translate(680, 400)">
+    <text x="0" y="0" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" fill="#333">
+      任务类型识别：
+    </text>
+    <text x="0" y="35" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 快速查询：50 tokens 以内，最小压缩
+    </text>
+    <text x="0" y="60" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 简单任务：200-500 tokens，轻度压缩
+    </text>
+    <text x="0" y="85" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 复杂任务：500-2000 tokens，适度压缩
+    </text>
+    <text x="0" y="110" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" fill="#666">
+      • 编排任务：2000+ tokens，激进压缩
+    </text>
+  </g>
+</svg>

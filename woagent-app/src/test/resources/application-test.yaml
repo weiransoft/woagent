@@ -1,0 +1,110 @@
+# 测试环境配置
+spring:
+  application:
+    name: WoAgent-app-test
+  datasource:
+    url: jdbc:sqlite:/Users/wangwei/claw/WoAgent/woagent-app/data/WoAgent.db
+    driver-class-name: org.sqlite.JDBC
+    username: sa
+    password: 
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  main:
+    allow-bean-definition-overriding: true
+    web-application-type: none
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+      - org.springframework.ai.autoconfigure.openai.OpenAiAutoConfiguration
+      - org.springframework.ai.autoconfigure.openai.OpenAiConnectionAutoConfiguration
+      - org.springframework.ai.autoconfigure.ollama.OllamaAutoConfiguration
+
+woagent:
+  core:
+    system-name: WoAgent-Test
+    system-version: 1.0.0
+    environment: test
+    debug: true
+    max-sessions: 10
+    session-timeout: 5
+
+  jpa:
+    enabled: false
+
+  cost:
+    enabled: false
+
+  llm:
+    default-provider: ollama
+    default-model: llama2
+    providers:
+      openai:
+        enabled: false
+        api-key: ${OPENAI_API_KEY:test-api-key}
+        base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+        default-model: gpt-4o
+        timeout: 60000
+        max-retries: 3
+        retry-delay: 1000
+      ollama:
+        enabled: true
+        base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+        default-model: llama2
+        timeout: 60000
+      aliyun:
+        enabled: false
+        api-key: ${ALIYUN_API_KEY:REPLACED_TEST_API_KEY}
+        base-url: ${ALIYUN_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+        default-model: qwen-turbo
+        timeout: 60000
+        max-retries: 3
+        retry-delay: 1000
+      glm:
+        enabled: false
+        api-key: ${GLM_API_KEY:test-api-key}
+        base-url: ${GLM_BASE_URL:https://open.bigmodel.cn/api/paas/v4/chat/completions}
+        default-model: glm-4
+        timeout: 60000
+        max-retries: 3
+        retry-delay: 1000
+
+  connectors:
+    openai:
+      enabled: false
+      base-url: https://api.openai.com/v1
+    ollama:
+      enabled: true
+      base-url: http://localhost:11434
+    vllm:
+      enabled: false
+      base-url: http://localhost:8080
+
+server:
+  port: 8081
+  compression:
+    enabled: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.weiransoft.woagent: DEBUG
+    org.springframework: INFO
+    reactor.netty: INFO
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

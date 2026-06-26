@@ -1,0 +1,162 @@
+<svg width="1200" height="600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景 -->
+  <rect width="1200" height="600" fill="#fafafa" rx="10" ry="10"/>
+  
+  <!-- 标题 -->
+  <text x="600" y="45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#333">
+    WoAgent 智能 Prompt 动态注入压缩机制架构图
+  </text>
+  
+  <!-- 用户请求 -->
+  <g transform="translate(100, 140)">
+    <rect width="160" height="80" rx="12" ry="12" fill="#e1f5ff" stroke="#01579b" stroke-width="2"/>
+    <text x="80" y="45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#01579b">
+      用户请求
+    </text>
+    <text x="80" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      (自然语言输入)
+    </text>
+  </g>
+  
+  <!-- PromptOptimizer -->
+  <g transform="translate(320, 100)">
+    <rect width="180" height="100" rx="12" ry="12" fill="#fff3e0" stroke="#e65100" stroke-width="2"/>
+    <text x="90" y="50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#e65100">
+      PromptOptimizer
+    </text>
+    <text x="90" y="75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      (提示词优化器)
+    </text>
+    <text x="90" y="100" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      任务类型分析与压缩策略选择
+    </text>
+  </g>
+  
+  <!-- ContextManager -->
+  <g transform="translate(320, 260)">
+    <rect width="180" height="100" rx="12" ry="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+    <text x="90" y="50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e7d32">
+      ContextManager
+    </text>
+    <text x="90" y="75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      (上下文管理器)
+    </text>
+    <text x="90" y="100" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      对话历史检索与上下文构建
+    </text>
+  </g>
+  
+  <!-- TokenBudgetManager -->
+  <g transform="translate(600, 100)">
+    <rect width="200" height="100" rx="12" ry="12" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2"/>
+    <text x="100" y="50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#7b1fa2">
+      TokenBudgetManager
+    </text>
+    <text x="100" y="75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      (Token预算管理器)
+    </text>
+    <text x="100" y="100" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      动态预算分配与压缩级别确定
+    </text>
+  </g>
+  
+  <!-- PromptCache -->
+  <g transform="translate(600, 260)">
+    <rect width="180" height="100" rx="12" ry="12" fill="#fce4ec" stroke="#c2185b" stroke-width="2"/>
+    <text x="90" y="50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#c2185b">
+      PromptCache
+    </text>
+    <text x="90" y="75" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      (提示词缓存)
+    </text>
+    <text x="90" y="100" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="11" text-anchor="middle" fill="#666">
+      SHA256 键值缓存与 LRU 淘汰
+    </text>
+  </g>
+  
+  <!-- LLM Service -->
+  <g transform="translate(950, 180)">
+    <rect width="160" height="80" rx="12" ry="12" fill="#e0e0e0" stroke="#424242" stroke-width="2"/>
+    <text x="80" y="45" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#424242">
+      LLM 服务
+    </text>
+    <text x="80" y="65" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" text-anchor="middle" fill="#666">
+      (大模型)
+    </text>
+  </g>
+  
+  <!-- 连接线 -->
+  <g stroke="#666" stroke-width="2" fill="none">
+    <!-- 用户请求 → PromptOptimizer -->
+    <line x1="260" y1="180" x2="320" y2="150"/>
+    <polygon points="320,150 310,145 310,155" fill="#666"/>
+    
+    <!-- PromptOptimizer → TokenBudgetManager -->
+    <line x1="500" y1="150" x2="600" y2="150"/>
+    <polygon points="600,150 590,145 590,155" fill="#666"/>
+    
+    <!-- PromptOptimizer → ContextManager -->
+    <line x1="500" y1="200" x2="500" y2="260"/>
+    <polygon points="500,260 495,250 505,250" fill="#666"/>
+    
+    <!-- TokenBudgetManager → LLM Service -->
+    <line x1="800" y1="150" x2="950" y2="180"/>
+    <polygon points="950,180 940,175 940,185" fill="#666"/>
+    
+    <!-- ContextManager → LLM Service -->
+    <line x1="500" y1="360" x2="950" y2="220"/>
+    <polygon points="950,220 940,215 940,225" fill="#666"/>
+    
+    <!-- PromptOptimizer → PromptCache (虚线) -->
+    <line x1="500" y1="200" x2="600" y2="260" stroke-dasharray="6,6"/>
+    <polygon points="600,260 590,255 590,265" fill="#666" stroke-dasharray="6,6"/>
+    
+    <!-- PromptCache → LLM Service (虚线) -->
+    <line x1="780" y1="310" x2="950" y2="220" stroke-dasharray="6,6"/>
+    <polygon points="950,220 940,215 940,225" fill="#666" stroke-dasharray="6,6"/>
+  </g>
+  
+  <!-- 流程步骤标注 -->
+  <g font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#666">
+    <text x="360" y="125">1. 任务类型分析</text>
+    <text x="360" y="145">2. 任务复杂度识别</text>
+    
+    <text x="540" y="125">3. Token 预算分配</text>
+    
+    <text x="540" y="235">4. 上下文检索</text>
+    
+    <text x="700" y="125">5. 压缩策略选择</text>
+    
+    <text x="700" y="235">6. 构建完整上下文</text>
+    
+    <text x="540" y="275">7. 缓存检查</text>
+    
+    <text x="700" y="275">8. 缓存命中\n(直接返回)</text>
+  </g>
+  
+  <!-- 图例 -->
+  <g transform="translate(80, 500)">
+    <rect width="26" height="26" rx="6" ry="6" fill="#e1f5ff" stroke="#01579b" stroke-width="1"/>
+    <text x="40" y="20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">数据输入</text>
+    
+    <rect x="160" width="26" height="26" rx="6" ry="6" fill="#fff3e0" stroke="#e65100" stroke-width="1"/>
+    <text x="192" y="20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">核心处理器</text>
+    
+    <rect x="320" width="26" height="26" rx="6" ry="6" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1"/>
+    <text x="352" y="20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">资源管理器</text>
+    
+    <rect x="480" width="26" height="26" rx="6" ry="6" fill="#fce4ec" stroke="#c2185b" stroke-width="1"/>
+    <text x="512" y="20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">缓存系统</text>
+    
+    <rect x="640" width="26" height="26" rx="6" ry="6" fill="#e0e0e0" stroke="#424242" stroke-width="1"/>
+    <text x="672" y="20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">外部服务</text>
+    
+    <line x1="820" y1="14" x2="880" y2="14" stroke="#666" stroke-width="2"/>
+    <polygon points="880,14 870,9 870,19" fill="#666"/>
+    <text x="890" y="20" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">数据流</text>
+    
+    <line x1="820" y1="44" x2="880" y2="44" stroke="#666" stroke-width="2" stroke-dasharray="6,6"/>
+    <polygon points="880,44 870,39 870,49" fill="#666" stroke-dasharray="6,6"/>
+    <text x="890" y="50" font-family="Microsoft YaHei, SimHei, sans-serif" font-size="12" fill="#333">缓存查询</text>
+  </g>
+</svg>

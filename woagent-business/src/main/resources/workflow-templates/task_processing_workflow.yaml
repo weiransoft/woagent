@@ -1,0 +1,53 @@
+templateId: task_processing_workflow
+name: 任务处理工作流
+description: 处理智能体接收到的任务，包括任务分析、依赖处理、团队协同和BOSS批准等流程
+nodes:
+  - nodeId: task_analysis
+    name: 任务分析
+    type: tool
+    config:
+      toolId: task_analyzer
+  - nodeId: dependency_analysis
+    name: 依赖处理
+    type: tool
+    config:
+      toolId: dependency_analyzer
+  - nodeId: plan_generation
+    name: 任务计划生成
+    type: tool
+    config:
+      toolId: plan_generator
+  - nodeId: team_coordination
+    name: 团队任务协调
+    type: tool
+    config:
+      toolId: team_coordinator
+  - nodeId: boss_approval
+    name: BOSS批准
+    type: tool
+    config:
+      toolId: boss_approver
+  - nodeId: task_publishing
+    name: 任务发布
+    type: tool
+    config:
+      toolId: task_publisher
+  - nodeId: result_feedback
+    name: 结果反馈
+    type: tool
+    config:
+      toolId: result_feedback
+edges:
+  - from: task_analysis
+    to: dependency_analysis
+  - from: dependency_analysis
+    to: plan_generation
+  - from: plan_generation
+    to: team_coordination
+  - from: team_coordination
+    to: boss_approval
+  - from: boss_approval
+    to: task_publishing
+  - from: task_publishing
+    to: result_feedback
+startNodeId: task_analysis

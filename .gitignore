@@ -1,0 +1,219 @@
+# 编译输出
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# IDE 配置
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+*.code-workspace
+
+# Agent 工具与本地配置（Trae、Claude、Cursor 等 IDE/Agent 生成目录）
+.agents/
+.claude/
+.trae/
+.trae_messages/
+.pytest_cache/
+org/
+
+# 运行时数据目录（包含安全初始化脚本、角色权限等本地运行时数据）
+data/
+
+# Maven Wrapper
+.mvn/wrapper/maven-wrapper.jar
+mvnw
+mvnw.cmd
+
+# 日志文件
+logs/
+*.log
+log/
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+
+# 环境变量和敏感配置
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-local.properties
+application-prod.yml
+application-prod.properties
+
+# 测试配置文件（包含敏感信息如 API 密钥）
+**/application-test.yml
+**/application-test.properties
+
+# 包含加密 API Key 的 SQL 初始化脚本
+**/insert-providers.sql
+
+# 包含硬编码 Key 的测试文件
+**/GenerateEncryptedApiKey.java
+**/VLLMIntegrationTest.java
+
+# 包含 Key 的测试脚本
+**/test_llm_control_loop.sh
+**/start_test_app.sh
+**/create_agents_via_llm.sh
+**/cli-strict-test.sh
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 测试覆盖率
+.jacoco/
+jacoco.exec
+hs_err_pid*.log
+hs_err_*.log
+replay_pid*.log
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Node.js（如果有前端项目）
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+
+# 备份文件
+*.bak
+*.backup
+
+# 缓存
+.cache/
+*.cache
+
+# Python 相关
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 测试文件和结果
+test-results/
+.junit/
+surefire-reports/
+failsafe-reports/
+*.test.out
+
+# IDE 特定的构建输出
+*.orig
+*.rej
+*.orig.*
+
+# 工作区文件
+*.code-workspace
+launch.json
+settings.json
+tasks.json
+
+# Git 相关
+*.orig
+
+# 数据库文件运行时产物
+*.sqlite-journal
+*.db-journal
+.lock
+*.lock
+
+# 安全相关的配置和密钥
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.truststore
+
+# 插件和扩展
+plugins/
+extensions/
+
+# 脚本输出
+*.sh.e
+*.bat.e
+
+# 临时测试脚本
+temp_test_*.sh
+test_temp_*.py
+
+# 误用作文件名的 SQLite URI（Hibernate/JPA 误把 ":memory:?cache=shared"
+# 当作 JDBC URL 写入文件系统时产生）。该文件名包含特殊字符（: ? =），
+# 不应被版本控制追踪。匹配规则：任意路径下以 ":memory:" 开头并带 "?cache="
+# 查询字符串的文件。
+**/:memory:*
+**/*?cache=*
+
+# JMH 基准测试输出（2026-06-12 启用）
+target/jmh-results/
+*.jmh.json
+jmh-benchmarks.log
+
+# Prometheus / Grafana 运行时数据
+prometheus-data/
+grafana-data/
+
+# OpenTelemetry 跟踪与监控数据
+otel-data/
+*.otlp
+
+# 监控告警测试产物
+monitoring-test/
+*.alert-test.log
+
+# 混沌工程测试残留文件
+chaos-state/
+fault-injection.log
+
+# 性能分析（async-profiler、JMH 火焰图）
+*.flamegraph
+*.jfr
+*.hprof
+
+# 临时集成测试文件
+integration-tmp/
+swagger-spec-tmp/
+
+# 远程仓库同步备份
+*.bundle
+*.idx
+packs/
+Woagent.code-workspace

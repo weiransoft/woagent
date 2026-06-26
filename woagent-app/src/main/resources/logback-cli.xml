@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CLI 专用日志配置
+  输出关键日志信息到控制台和文件
+-->
+<configuration>
+    <!-- 控制台 Appender -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- CLI 控制台 Appender（简洁模式，不显示时间戳和线程名） -->
+    <appender name="CLI_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 文件 Appender -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>./logs/WoAgent-cli.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>./logs/WoAgent-cli.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- LLM 服务相关日志：INFO 级别（文件） -->
+    <logger name="com.weiransoft.woagent.core.llm" level="INFO" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Spring 核心：WARN 级别 -->
+    <logger name="org.springframework" level="WARN" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <!-- Hibernate：WARN 级别 -->
+    <logger name="org.hibernate" level="WARN" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <!-- 其他框架：关闭 -->
+    <logger name="reactor" level="OFF"/>
+    <logger name="io.netty" level="OFF"/>
+    <logger name="com.zaxxer.hikari" level="WARN"/>
+
+    <!-- CLI 模式下智能体组件：只输出到文件，不输出到控制台 -->
+    <logger name="com.weiransoft.woagent.business.agent" level="WARN" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- CLI 模式下规划组件：只输出到文件 -->
+    <logger name="com.weiransoft.woagent.business.agent.planning" level="WARN" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- CLI 模式下其他业务组件：WARN 级别 -->
+    <logger name="com.weiransoft.woagent.business" level="WARN" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- WoAgent 核心：INFO 级别（文件） -->
+    <logger name="com.weiransoft.woagent.core" level="INFO" additivity="false">
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- CLI UI 组件：错误级别（只显示错误） -->
+    <logger name="com.weiransoft.woagent.cli" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <!-- 根日志器：只输出到文件 -->
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>

@@ -1,0 +1,164 @@
+# WoAgent Prometheus 告警规则
+#
+# 涵盖 9 条核心业务告警 + 基础设施告警
+
+groups:
+  # LLM 相关告警
+  - name: woagent_llm_alerts
+    interval: 30s
+    rules:
+      # LLM 延迟告警: 延迟 > 10s
+      - alert: WoAgentLLMHighLatency
+        expr: histogram_quantile(0.95, rate(woagent_llm_latency_seconds_bucket[5m])) > 10
+        for: 2m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "WoAgent LLM 延迟过高"
+          description: "P95 LLM 延迟 {{ $value | humanizeDuration }} 超过 10s 阈值"
+
+      # LLM Token 预算超支
+      - alert: WoAgentLLMTokenOverrun
+        expr: increase(woagent_llm_tokens_total[1h]) > 1000000
+        for: 5m
+        labels:
+          severity: critical
+          team: ai-platform
+        annotations:
+          summary: "WoAgent LLM Token 预算超支"
+          description: "1小时内 Token 使用 {{ $value | humanize }} 超过 1M 预算"
+
+      # LLM 调用失败率
+      - alert: WoAgentLLMHighFailureRate
+        expr: |
+          sum(rate(woagent_llm_calls_total{status="failure"}[5m]))
+          /
+          sum(rate(woagent_llm_calls_total[5m])) > 0.1
+        for: 3m
+        labels:
+          severity: critical
+          team: ai-platform
+        annotations:
+          summary: "WoAgent LLM 失败率 > 10%"
+          description: "5分钟内 LLM 调用失败率 {{ $value | humanizePercentage }}"
+
+  # 资源相关告警
+  - name: woagent_resource_alerts
+    interval: 30s
+    rules:
+      # 内存使用过高
+      - alert: WoAgentHighMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} > 4 * 1024 * 1024 * 1024
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "WoAgent JVM 堆内存 > 4GB"
+          description: "当前堆内存使用 {{ $value | humanize1024 }}B"
+
+      # CPU 使用率过高
+      - alert: WoAgentHighCPUUsage
+        expr: |
+          100 - (avg by(instance) (rate(jvm_cpu_recent_utilization[2m])) * 100) < 15
+        for: 5m
+        labels:
+          severity: warning
+          team: platform
+        annotations:
+          summary: "WoAgent CPU 剩余不足 15%"
+          description: "CPU 空闲率仅 {{ $value | humanize }}%"
+
+  # 任务相关告警
+  - name: woagent_task_alerts
+    interval: 30s
+    rules:
+      # 活跃任务过载
+      - alert: WoAgentActiveTaskOverload
+        expr: woagent_active_tasks > 200
+        for: 3m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "WoAgent 活跃任务 > 200"
+          description: "当前活跃任务数 {{ $value }}"
+
+      # 任务成功率过低
+      - alert: WoAgentLowTaskSuccessRate
+        expr: |
+          sum(rate(woagent_tasks_completed_total[10m])) < 50
+        for: 10m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "WoAgent 任务完成速率 < 50/10分钟"
+          description: "10分钟内仅完成 {{ $value }} 个任务"
+
+      # 队列等待时间过长
+      - alert: WoAgentLongQueueWait
+        expr: histogram_quantile(0.95, rate(woagent_queue_wait_seconds_bucket[5m])) > 60
+        for: 3m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "WoAgent 队列等待 > 60s"
+          description: "P95 队列等待时间 {{ $value | humanizeDuration }}"
+
+  # 弹性保护告警
+  - name: woagent_resilience_alerts
+    interval: 30s
+    rules:
+      # 断路器开启
+      - alert: WoAgentCircuitBreakerOpen
+        expr: woagent_circuit_breaker_state{name="llm-service"} == 1
+        for: 1m
+        labels:
+          severity: critical
+          team: ai-platform
+        annotations:
+          summary: "WoAgent LLM 断路器开启"
+          description: "LLM 服务断路器已开启 1 分钟以上"
+
+      # 限流触发
+      - alert: WoAgentRateLimiterTriggered
+        expr: increase(woagent_rate_limiter_rejected_total[5m]) > 100
+        for: 2m
+        labels:
+          severity: warning
+          team: ai-platform
+        annotations:
+          summary: "WoAgent 限流器拒绝请求激增"
+          description: "5分钟内限流器拒绝 {{ $value }} 个请求"
+
+  # 基础设施告警
+  - name: woagent_infra_alerts
+    interval: 30s
+    rules:
+      # 应用健康检查失败
+      - alert: WoAgentAppDown
+        expr: up{job="woagent-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "WoAgent 应用实例宕机"
+          description: "实例 {{ $labels.instance }} 已宕机 1 分钟"
+
+      # HTTP 错误率
+      - alert: WoAgentHighHTTPErrorRate
+        expr: |
+          sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+          /
+          sum(rate(http_server_requests_seconds_count[5m])) > 0.05
+        for: 3m
+        labels:
+          severity: critical
+          team: platform
+        annotations:
+          summary: "WoAgent HTTP 5xx 错误率 > 5%"
+          description: "5分钟内 HTTP 5xx 错误率 {{ $value | humanizePercentage }}"

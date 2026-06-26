@@ -1,0 +1,135 @@
+# WoAgent 安全配置
+# 用于生产环境的安全配置
+
+woagent:
+  # Swarm 配置
+  swarm:
+    # 默认超时时间（秒）
+    default-timeout: 300
+    # 最大并发运行数
+    max-concurrent-runs: 100
+    # 清理已完成任务的时间间隔（毫秒）
+    cleanup-interval: 3600000
+
+  # LLM 服务配置
+  llm:
+    # 默认提供商
+    default-provider: moka
+
+    providers:
+      # MokaAI 配置
+      moka:
+        enabled: ${MOKA_ENABLED:false}
+        api-keys: ${MOKA_API_KEYS:}
+        base-url: ${MOKA_BASE_URL:https://api.moka-ai.com}
+        default-model: ${MOKA_MODEL:moka/claude-sonnet-4-5}
+        models: ${MOKA_MODELS:}
+
+  # 安全配置
+  security:
+    # Prompt 过滤器配置
+    prompt-sanitizer:
+      # 是否启用 Prompt 过滤
+      enabled: true
+      # 最大输入长度
+      max-input-length: 10000
+      # 是否启用 HTML/XSS 检测
+      html-xss-enabled: true
+      # 是否启用 SQL 注入检测
+      sql-injection-enabled: true
+      # 是否启用多语言检测（中文、日文等）
+      multilingual-enabled: true
+      # 自定义注入检测模式（正则表达式列表）
+      injection-patterns:
+        # 可以在此添加自定义的检测规则
+        # - "custom\\s+pattern"
+
+    # 输入验证
+    input-validation:
+      # 最大输入长度
+      max-input-length: 10000
+      # 最大查询长度
+      max-query-length: 500
+      # 启用输入清理
+      enable-sanitization: true
+
+    # API Key 管理
+    api-key:
+      # 启用 API Key 轮询
+      enable-rotation: true
+      # 健康检查间隔（秒）
+      health-check-interval: 300
+      # 失败重试次数
+      max-retry-attempts: 3
+
+    # 速率限制
+    rate-limit:
+      # 启用速率限制
+      enabled: true
+      # 每分钟最大请求数
+      requests-per-minute: 60
+      # 每小时最大请求数
+      requests-per-hour: 1000
+
+  # 可观测性配置
+  observability:
+    # 启用追踪
+    tracing:
+      enabled: true
+      # 采样率（0.0-1.0）
+      sampling-rate: 0.1
+
+    # 启用指标
+    metrics:
+      enabled: true
+      # 指标导出间隔（秒）
+      export-interval: 60
+
+    # 启用日志
+    logging:
+      enabled: true
+      # 日志级别
+      level: INFO
+
+# Spring Security 配置
+spring:
+  security:
+    # 启用 CSRF 保护
+    csrf:
+      enabled: true
+
+    # 启用 CORS
+    cors:
+      enabled: true
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+      allowed-methods: GET,POST,PUT,DELETE,OPTIONS
+      allowed-headers: "*"
+      max-age: 3600
+
+# 数据库连接池配置
+spring.datasource:
+  hikari:
+    # 最大连接数
+    maximum-pool-size: 20
+    # 最小空闲连接数
+    minimum-idle: 5
+    # 连接超时时间（毫秒）
+    connection-timeout: 30000
+    # 空闲超时时间（毫秒）
+    idle-timeout: 600000
+    # 最大生命周期（毫秒）
+    max-lifetime: 1800000
+
+# 日志配置
+logging:
+  level:
+    com.weiransoft.woagent: INFO
+    org.springframework.security: WARN
+    org.springframework.web: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/woagent.log
+    max-size: 100MB
+    max-history: 30

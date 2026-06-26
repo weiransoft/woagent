@@ -1,0 +1,29 @@
+spring:
+  ai:
+    openai:
+      api-key: ${LLM_API_KEY:REPLACED_DEEPSEEK_API_KEY}
+      base-url: ${LLM_BASE_URL:https://api.deepseek.com}
+      chat:
+        options:
+          model: ${LLM_MODEL:deepseek-v4-flash}
+
+woagent:
+  llm:
+    default-provider: deepseek
+    default-model: deepseek-v4-flash
+    deepseek:
+      enabled: true
+      api-key: ${DEEPSEEK_API_KEY:REPLACED_DEEPSEEK_API_KEY}
+      base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+      default-model: ${DEEPSEEK_MODEL:deepseek-v4-flash}
+    openai:
+      enabled: false
+      api-key: ${LLM_API_KEY:}
+      base-url: ${LLM_BASE_URL:https://api.deepseek.com}
+      default-model: ${LLM_MODEL:deepseek-v4-flash}
+  mcp:
+    enabled: true
+    servers:
+      - name: duckduckgo-advanced
+        command: duckduckgo-mcp-server
+        args: []

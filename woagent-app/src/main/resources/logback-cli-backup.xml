@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- CLI 专用日志配置 -->
+    <!-- 完全禁用所有日志输出到控制台 -->
+
+    <!-- 状态监听器配置（仅在错误时输出） -->
+    <statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
+
+    <!-- CLI 控制台 Appender - 什么也不输出 -->
+    <appender name="CLI_CONSOLE" class="ch.qos.logback.core.helpers.NOPAppender"/>
+
+    <!-- 根日志器：控制台输出关闭 -->
+    <root level="OFF">
+        <appender-ref ref="CLI_CONSOLE"/>
+    </root>
+
+    <!-- 禁用所有框架日志 -->
+    <logger name="root" level="OFF"/>
+    <logger name="org" level="OFF"/>
+    <logger name="com" level="OFF"/>
+    <logger name="io" level="OFF"/>
+    <logger name="netty" level="OFF"/>
+    <logger name="reactor" level="OFF"/>
+    <logger name="spring" level="OFF"/>
+    <logger name="hibernate" level="OFF"/>
+    <logger name="com.weiransoft" level="OFF"/>
+</configuration>

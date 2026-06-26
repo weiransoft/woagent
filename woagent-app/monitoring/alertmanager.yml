@@ -1,0 +1,62 @@
+# WoAgent AlertManager 告警配置
+# 告警触发后，AlertManager 会根据此配置进行分组、抑制和通知路由
+
+global:
+  # 告警解决超时时间（默认 5 分钟）
+  resolve_timeout: 5m
+
+# 告警通知路由配置
+route:
+  # 分组依据：按告警名称和集群标签分组
+  group_by: ['alertname', 'cluster']
+  # 分组等待时间：新告警加入已有分组的等待时间
+  group_wait: 10s
+  # 分组间隔：同一分组发送通知的最小间隔
+  group_interval: 10s
+  # 重复间隔：同一告警重复发送通知的间隔
+  repeat_interval: 1h
+  # 默认接收器
+  receiver: 'default-receiver'
+
+  # 子路由：按严重级别分流
+  routes:
+    # 严重告警 - 立即通知
+    - match:
+        severity: critical
+      receiver: 'critical-receiver'
+      repeat_interval: 5m
+
+    # 警告告警 - 15 分钟通知一次
+    - match:
+        severity: warning
+      receiver: 'warning-receiver'
+      repeat_interval: 15m
+
+    # 信息告警 - 1 小时通知一次
+    - match:
+        severity: info
+      receiver: 'info-receiver'
+      repeat_interval: 1h
+
+# 通知接收器配置
+receivers:
+  # 默认接收器（控制台输出）
+  - name: 'default-receiver'
+
+  # 严重告警接收器
+  - name: 'critical-receiver'
+
+  # 警告告警接收器
+  - name: 'warning-receiver'
+
+  # 信息告警接收器
+  - name: 'info-receiver'
+
+# 告警抑制规则
+inhibit_rules:
+  # 当存在严重告警时，抑制同集群的警告告警
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['cluster']

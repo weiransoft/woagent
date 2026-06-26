@@ -1,0 +1,64 @@
+# WoAgent Prometheus 抓取配置
+#
+# 使用方法:
+#   1. 启动 Prometheus: prometheus --config.file=prometheus.yml
+#   2. WoAgent 暴露 /actuator/prometheus 端点
+#   3. Prometheus 抓取 WoAgent 指标
+#   4. Grafana 通过 Prometheus 数据源展示仪表盘
+
+global:
+  scrape_interval: 15s      # 全局抓取间隔
+  evaluation_interval: 15s  # 规则评估间隔
+  external_labels:
+    cluster: 'woagent-prod'
+    monitor: 'woagent-monitor'
+
+# 告警规则加载
+rule_files:
+  - "alerts.yml"
+
+# Alertmanager 配置
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - 'localhost:9093'
+
+# 抓取目标
+scrape_configs:
+  # Prometheus 自身指标
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # WoAgent 应用主指标
+  - job_name: 'woagent-app'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    static_configs:
+      # 默认端口
+      - targets: ['localhost:8080']
+        labels:
+          application: 'woagent'
+          tier: 'backend'
+          env: 'production'
+
+  # WoAgent 业务指标 (集群部署)
+  - job_name: 'woagent-cluster'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 10s
+    static_configs:
+      - targets:
+          - 'woagent-1.internal:8080'
+          - 'woagent-2.internal:8080'
+          - 'woagent-3.internal:8080'
+        labels:
+          application: 'woagent'
+          tier: 'backend'
+          env: 'production'
+
+  # OpenTelemetry Collector (Trace 数据)
+  - job_name: 'otel-collector'
+    static_configs:
+      - targets: ['localhost:8888']

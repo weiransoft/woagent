@@ -1,0 +1,89 @@
+# LLM 预算管理配置示例
+# 将此配置添加到 application.yml 或 application.properties 中
+
+woagent:
+  budget:
+    # 是否启用预算管理
+    enabled: true
+    
+    # 每日预算限额（元）
+    daily-limit: 100.00
+    
+    # 每月预算限额（元）
+    monthly-limit: 3000.00
+    
+    # 每日调用次数限制
+    daily-call-limit: 1000
+    
+    # 警告阈值（百分比，达到此比例时发出警告）
+    warning-threshold: 80.0
+    
+    # 是否允许超出预算（true 允许，false 拒绝）
+    allow-override: false
+    
+    # 是否自动切换供应商（当预算超出时）
+    auto-switch-provider: true
+    
+    # 备选供应商列表（优先级从高到低）
+    fallback-providers:
+      - moka
+      - ollama
+      - aliyun
+
+# LLM 供应商定价配置
+woagent:
+  llm:
+    providers:
+      # 阿里云定价配置
+      aliyun:
+        enabled: true
+        api-key: ${ALIYUN_API_KEY:}
+        base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+        default-model: qwen-turbo
+        pricing:
+          billing-mode: TOKEN_BASED
+          currency: CNY
+          input-token-price: 0.002  # 2 元/百万 tokens
+          output-token-price: 0.006 # 6 元/百万 tokens
+      
+      # MokaAI 定价配置
+      moka:
+        enabled: true
+        api-keys: ${MOKA_API_KEYS:}
+        base-url: https://api.moka-ai.com
+        default-model: glm-4
+        pricing:
+          billing-mode: TOKEN_BASED
+          currency: CNY
+          input-token-price: 0.00015  # 0.15 元/百万 tokens
+          output-token-price: 0.0006  # 0.6 元/百万 tokens
+      
+      # OpenAI 定价配置
+      openai:
+        enabled: false
+        api-key: ${OPENAI_API_KEY:}
+        base-url: https://api.openai.com/v1
+        default-model: gpt-4o-mini
+        pricing:
+          billing-mode: TOKEN_BASED
+          currency: USD
+          input-token-price: 0.00015  # $0.15/百万 tokens
+          output-token-price: 0.0006  # $0.60/百万 tokens
+
+# 预算监控和告警配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,budget
+  endpoint:
+    health:
+      show-details: always
+
+# 日志配置（用于查看预算警告）
+logging:
+  level:
+    com.weiransoft.woagent.core.cost: DEBUG
+    com.weiransoft.woagent.core.llm: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

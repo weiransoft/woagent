@@ -1,0 +1,45 @@
+# WoAgent BOSS 通信配置
+woagent:
+  boss:
+    communication:
+      # 启用 BOSS 通信功能
+      enabled: true
+
+      # 批准超时时间（分钟）
+      approval-timeout: 10
+
+      # 问题回答超时时间（分钟）
+      question-timeout: 5
+
+      # 进度反馈频率（小时）
+      progress-report-interval: 1
+
+      # 自动批准（开发/测试环境可启用，生产环境必须关闭）
+      auto-approve: false
+
+      # 智能批量反馈
+      smart-batching:
+        enabled: true
+        # 低优先级反馈批量大小
+        batch-size: 5
+        # 批量等待时间（小时）
+        batch-wait-hours: 2
+
+      # WebSocket 通知
+      websocket:
+        enabled: true
+        endpoint: /ws/boss
+
+      # 邮件通知（可选）
+      email:
+        enabled: false
+        recipients:
+          - boss@example.com
+        # 只发送高优先级消息
+        min-priority: HIGH
+
+      # 钉钉通知（可选）
+      dingtalk:
+        enabled: false
+        webhook: https://oapi.dingtalk.com/robot/send?access_token=xxx
+        min-priority: URGENT
